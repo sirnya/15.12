@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Студенческий клуб — Расписание</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <input type="checkbox" id="theme-toggle" class="theme-toggle" hidden>
+    <label for="theme-toggle" class="theme-label" aria-label="Переключить тему">🌓</label>
+
+    <header class="site-header">
+        <nav class="main-nav" aria-label="Основная навигация">
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="schedule.html" class="nav-link active" aria-current="page">Расписание</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Расписание мероприятий</h1>
+
+        <!-- TODO: @Участник_B стилизовать поиск-заглушку -->
+        <div class="search-wrapper">
+            <label for="search" class="visually-hidden">Поиск по мероприятиям</label>
+            <input type="search" id="search" placeholder="Поиск..." aria-label="Поиск по мероприятиям">
+        </div>
+
+        <!--
+          ВАЖНО для Участника Б:
+          скрытые радиокнопки и .events-grid должны быть соседями в одном контейнере,
+          чтобы работал селектор #cat-...:checked ~ .events-grid
+        -->
+        <div class="schedule-container">
+            <div class="filter-group" role="group" aria-label="Фильтр по категориям">
+                <input type="radio" name="category" id="cat-all" checked hidden>
+                <label for="cat-all">Все</label>
+
+                <input type="radio" name="category" id="cat-lectures" hidden>
+                <label for="cat-lectures">Лекции</label>
+
+                <input type="radio" name="category" id="cat-workshops" hidden>
+                <label for="cat-workshops">Воркшопы</label>
+
+                <input type="radio" name="category" id="cat-sport" hidden>
+                <label for="cat-sport">Спорт</label>
+            </div>
+
+            <div class="events-grid">
+                <article class="event-card" data-category="lectures">
+                    <h2>Лекция: Введение в CSS Grid</h2>
+                    <p>Категория: Лекции</p>
+                </article>
+                <article class="event-card" data-category="workshops">
+                    <h2>Воркшоп: HTML Accessibility</h2>
+                    <p>Категория: Воркшопы</p>
+                </article>
+                <article class="event-card" data-category="sport">
+                    <h2>Турнир по волейболу</h2>
+                    <p>Категория: Спорт</p>
+                </article>
+                <article class="event-card" data-category="lectures">
+                    <h2>Лекция: Современный фронтенд</h2>
+                    <p>Категория: Лекции</p>
+                </article>
+                <article class="event-card" data-category="workshops">
+                    <h2>Воркшоп: Вёрстка по макету</h2>
+                    <p>Категория: Воркшопы</p>
+                </article>
+                <article class="event-card" data-category="sport">
+                    <h2>Осенний забег клуба</h2>
+                    <p>Категория: Спорт</p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Студенческий клуб. Все права защищены.</p>
+    </footer>
+</body>
+</html>
